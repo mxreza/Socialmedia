@@ -13,11 +13,11 @@ async function startServer() {
       linkedin: { connects: "2.8k", posts: "47" },
       spotify: { playlists: "18", minutes: "45k" },
       x: { followers: "360", posts: "680" },
-      coffeebede: { fans: "12", coffees: "42" },
-      chess: { rating: "1.4k", wins: "860" },
-      dribbble: { followers: "320", shots: "62" },
+      coffeebede: { fans: "5", coffees: "42" },
+      chess: { rating: "1032", wins: "1,563" },
+      dribbble: { followers: "35", shots: "7" },
       strava: { activities: "14", distance: "54 km" },
-      virgool: { followers: "85", posts: "82" },
+      virgool: { followers: "7", posts: "2" },
     });
   });
 

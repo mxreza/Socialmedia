@@ -26,11 +26,11 @@ const STATS = {
   linkedin: { connects: "2.8k", posts: "47" },
   spotify: { playlists: "18", minutes: "45k" },
   x: { followers: "360", posts: "680" },
-  coffeebede: { fans: "12", coffees: "42" },
-  chess: { rating: "1.4k", wins: "860" },
-  dribbble: { followers: "320", shots: "62" },
+  coffeebede: { fans: "5", coffees: "42" },
+  chess: { rating: "1032", wins: "1,563" },
+  dribbble: { followers: "35", shots: "7" },
   strava: { activities: "14", distance: "54 km" },
-  virgool: { followers: "85", posts: "82" },
+  virgool: { followers: "7", posts: "2" },
 } as const;
 
 const CustomCursor = React.memo(() => {
@@ -132,8 +132,8 @@ const CustomCursor = React.memo(() => {
           innerDot.style.opacity = "0";
         } else {
           outerRing.style.transform = "scale(1)";
-          outerRing.style.borderColor = "rgba(44, 216, 228, 0.5)";
-          outerRing.style.backgroundColor = "rgba(44, 216, 228, 0)";
+          outerRing.style.borderColor = "rgba(255, 255, 255, 0.45)";
+          outerRing.style.backgroundColor = "rgba(255, 255, 255, 0)";
           innerDot.style.transform = "scale(1)";
           innerDot.style.opacity = "1";
         }
@@ -164,7 +164,7 @@ const CustomCursor = React.memo(() => {
       >
         <div
           ref={outerRingRef}
-          className="w-8 h-8 border border-teal/50 rounded-full"
+          className="w-8 h-8 border border-white/45 rounded-full"
           style={{
             transition:
               "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -222,9 +222,9 @@ const VirgoolIcon = ({ className }: { className?: string }) => (
 // --- Components ---
 
 const Background = React.memo(() => (
-  <div className="bg-stage fixed inset-0 overflow-hidden pointer-events-none z-0 bg-[#050e0c]">
+  <div className="bg-stage fixed inset-0 overflow-hidden pointer-events-none z-0 bg-[#070707]">
     <div className="dot-grid" />
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_70%_at_50%_50%,rgba(5,35,30,0.65)_0%,transparent_75%)]" />
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_70%_at_50%_50%,rgba(34,34,34,0.48)_0%,transparent_75%)]" />
     <div className="noise" />
   </div>
 ));
@@ -256,7 +256,7 @@ const Arrow = React.memo(({ absolute, centered }: { absolute?: boolean; centered
 ));
 
 const Chip = React.memo(({ value, label }: { value: string; label: string }) => (
-  <div className="flex-1 bg-orange/8 border border-orange/15 rounded-[9px] p-[5px_9px_6px] flex flex-col gap-[2px] transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-orange/13 group-hover:border-orange/28">
+  <div className="flex-1 bg-white/[0.04] rounded-[9px] p-[6px_10px_7px] flex flex-col gap-[2px] transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-white/[0.07]">
     <span className="font-display font-bold text-[14.5px] text-t1 leading-none">{value}</span>
     <span className="text-[8.5px] text-t3 uppercase tracking-[0.5px] font-semibold">{label}</span>
   </div>
@@ -297,7 +297,7 @@ const SocialCard = React.memo(
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`card-glass card-glass-hover group p-[20px_22px] flex flex-row lg:flex-col items-center lg:items-stretch gap-[14px] lg:gap-0 h-full rounded-[32px] min-h-[110px] sm:min-h-[125px] lg:min-h-0 ${className}`}
+      className={`card-glass card-glass-hover group p-[18px_22px] lg:p-[20px_22px] flex flex-row lg:flex-col items-center lg:items-stretch gap-[14px] lg:gap-0 h-[104px] sm:h-[112px] lg:h-full rounded-[32px] ${className}`}
     >
       <Arrow absolute />
       <div className={iconBoxClassName}>{icon}</div>
@@ -319,7 +319,7 @@ const SocialCard = React.memo(
             {mobileStats[0].label}
           </span>
         </div>
-        <div className="w-[1px] h-[26px] bg-orange/18 shrink-0" />
+        <div className="w-[1px] h-[26px] bg-white/10 shrink-0" />
         <div className="flex flex-col items-end gap-[1px]">
           <span className="font-display font-bold text-[15px] text-t1 leading-none">
             {mobileStats[1].value}
@@ -352,7 +352,7 @@ const CompactCard = React.memo(
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`card-glass card-glass-hover group p-[12px_22px] lg:p-[15px_22px] flex flex-row items-center gap-[14px] h-full sm:col-span-2 lg:col-span-2 lg:row-span-1 rounded-[32px] min-h-[90px] sm:min-h-[95px] lg:min-h-0 relative overflow-hidden ${orderClassName}`}
+      className={`card-glass card-glass-hover group p-[18px_22px] lg:p-[15px_22px] flex flex-row items-center gap-[14px] h-[104px] sm:h-[112px] lg:h-full sm:col-span-2 lg:col-span-2 lg:row-span-1 rounded-[32px] relative overflow-hidden ${orderClassName}`}
     >
       <Arrow absolute centered />
       <div className="w-[40px] h-[40px] lg:w-[44px] lg:h-[44px] rounded-[11px] bg-white/4 border border-white/7 flex items-center justify-center shrink-0">
@@ -371,7 +371,7 @@ const CompactCard = React.memo(
             {stats[0].label}
           </span>
         </div>
-        <div className="w-[1px] h-[22px] bg-orange/18 shrink-0" />
+        <div className="w-[1px] h-[22px] bg-white/10 shrink-0" />
         <div className="flex flex-col items-end gap-[1px]">
           <span className="font-display font-bold text-[14px] text-t1 leading-none">
             {stats[1].value}
@@ -395,7 +395,7 @@ const ProfilePattern = React.memo(() => (
       className="w-full h-full scale-110"
     >
       {/* Cosmic Background Nodes */}
-      <circle cx="250" cy="180" r="220" stroke="rgba(44,216,228,0.18)" strokeWidth="0.5" strokeDasharray="5 10" />
+      <circle cx="250" cy="180" r="220" stroke="rgba(255,255,255,0.16)" strokeWidth="0.5" strokeDasharray="5 10" />
       <circle cx="250" cy="180" r="160" stroke="rgba(255,109,76,0.14)" strokeWidth="0.5" />
 
       {/* Stars & Pulsing Points */}
@@ -413,24 +413,24 @@ const ProfilePattern = React.memo(() => (
 
       {/* Lucide Icons in Pattern - Area 1 (Top Left) */}
       <g transform="translate(40, 30) rotate(-15)">
-        <Monitor size={22} className="text-teal opacity-40" strokeWidth={1.5} />
+        <Monitor size={22} className="text-white opacity-40" strokeWidth={1.5} />
       </g>
       <g transform="translate(85, 65) rotate(10)">
         <Rocket size={28} className="text-orange opacity-45" strokeWidth={1.2} />
       </g>
       <g transform="translate(20, 110)">
-        <Zap size={20} className="text-teal opacity-30" strokeWidth={1.5} />
+        <Zap size={20} className="text-white opacity-30" strokeWidth={1.5} />
       </g>
 
       {/* Area 2 (Top Right) */}
       <g transform="translate(380, 25) rotate(15)">
-        <Orbit size={24} className="text-teal opacity-50" strokeWidth={1.2} />
+        <Orbit size={24} className="text-white opacity-50" strokeWidth={1.2} />
       </g>
       <g transform="translate(440, 60)">
         <Palette size={20} className="text-orange opacity-35" strokeWidth={1.5} />
       </g>
       <g transform="translate(330, 70)">
-        <Monitor size={26} className="text-teal opacity-25" strokeWidth={1.5} />
+        <Monitor size={26} className="text-white opacity-25" strokeWidth={1.5} />
       </g>
 
       {/* Area 3 (Center Cluster) */}
@@ -438,7 +438,7 @@ const ProfilePattern = React.memo(() => (
         <Zap size={18} className="text-orange opacity-40" strokeWidth={1.5} />
       </g>
       <g transform="translate(290, 140) rotate(-20)">
-        <Rocket size={22} className="text-teal opacity-35" strokeWidth={1.2} />
+        <Rocket size={22} className="text-white opacity-35" strokeWidth={1.2} />
       </g>
       <g transform="translate(210, 320)">
         <Orbit size={25} className="text-orange opacity-30" strokeWidth={1.2} />
@@ -446,13 +446,13 @@ const ProfilePattern = React.memo(() => (
 
       {/* Area 4 (Bottom Left) */}
       <g transform="translate(50, 280) rotate(12)">
-        <Palette size={24} className="text-teal opacity-45" strokeWidth={1.5} />
+        <Palette size={24} className="text-white opacity-45" strokeWidth={1.5} />
       </g>
       <g transform="translate(110, 320)">
         <Monitor size={20} className="text-orange opacity-30" strokeWidth={1.5} />
       </g>
       <g transform="translate(30, 340)">
-        <Zap size={22} className="text-teal opacity-25" strokeWidth={1.5} />
+        <Zap size={22} className="text-white opacity-25" strokeWidth={1.5} />
       </g>
 
       {/* Area 5 (Bottom Right) */}
@@ -460,7 +460,7 @@ const ProfilePattern = React.memo(() => (
         <Rocket size={28} className="text-orange opacity-50" strokeWidth={1.2} />
       </g>
       <g transform="translate(360, 330)">
-        <Monitor size={22} className="text-teal opacity-35" strokeWidth={1.5} />
+        <Monitor size={22} className="text-white opacity-35" strokeWidth={1.5} />
       </g>
       <g transform="translate(450, 350)">
         <Orbit size={20} className="text-orange opacity-25" strokeWidth={1.2} />
@@ -468,13 +468,13 @@ const ProfilePattern = React.memo(() => (
 
       {/* Area 6 (Mid Sides) */}
       <g transform="translate(460, 180)">
-        <Zap size={18} className="text-teal opacity-40" strokeWidth={1.5} />
+        <Zap size={18} className="text-white opacity-40" strokeWidth={1.5} />
       </g>
       <g transform="translate(15, 210) rotate(25)">
         <Palette size={20} className="text-orange opacity-30" strokeWidth={1.5} />
       </g>
       <g transform="translate(130, 240)">
-        <Monitor size={24} className="text-teal opacity-20" strokeWidth={1.5} />
+        <Monitor size={24} className="text-white opacity-20" strokeWidth={1.5} />
       </g>
       <g transform="translate(390, 160)">
         <Orbit size={22} className="text-orange opacity-35" strokeWidth={1.2} />
@@ -482,33 +482,33 @@ const ProfilePattern = React.memo(() => (
 
       {/* Abstract Icons (Brain, Atom, Cpu) distributed */}
       <g transform="translate(250, 80)">
-        <Brain size={18} className="text-teal opacity-40" strokeWidth={1.5} />
+        <Brain size={18} className="text-white opacity-40" strokeWidth={1.5} />
       </g>
       <g transform="translate(140, 100)">
         <Atom size={22} className="text-orange opacity-25" strokeWidth={1.5} />
       </g>
       <g transform="translate(320, 240)">
-        <Cpu size={20} className="text-teal opacity-30" strokeWidth={1} />
+        <Cpu size={20} className="text-white opacity-30" strokeWidth={1} />
       </g>
 
       {/* Grid Lines */}
-      <path d="M0 200 H500 M250 0 V400" stroke="rgba(44,216,228,0.1)" strokeWidth="0.5" />
+      <path d="M0 200 H500 M250 0 V400" stroke="rgba(255,255,255,0.09)" strokeWidth="0.5" />
 
       {/* Orbital Design Rings */}
       <ellipse cx="250" cy="180" rx="300" ry="95" stroke="rgba(255,109,76,0.15)" strokeWidth="1.2" transform="rotate(-20, 250, 180)" />
-      <ellipse cx="250" cy="180" rx="340" ry="130" stroke="rgba(44,216,228,0.08)" strokeWidth="0.8" transform="rotate(15, 250, 180)" />
+      <ellipse cx="250" cy="180" rx="340" ry="130" stroke="rgba(255,255,255,0.08)" strokeWidth="0.8" transform="rotate(15, 250, 180)" />
 
       {/* Pixel nodes */}
-      <rect x="440" y="200" width="4" height="4" fill="#2cd8e4" opacity=".4" />
+      <rect x="440" y="200" width="4" height="4" fill="#ffffff" opacity=".35" />
       <rect x="450" y="210" width="4" height="4" fill="#FF6D4C" opacity=".4" />
-      <rect x="50" y="100" width="4" height="4" fill="#2cd8e4" opacity=".4" />
+      <rect x="50" y="100" width="4" height="4" fill="#ffffff" opacity=".35" />
       <rect x="40" y="40" width="3" height="3" fill="#fff" opacity=".3" />
       <rect x="460" y="350" width="3" height="3" fill="#fff" opacity=".3" />
 
-      <circle cx="250" cy="180" r="100" stroke="rgba(44,216,228,0.12)" strokeWidth="0.5" strokeDasharray="2 4" />
+      <circle cx="250" cy="180" r="100" stroke="rgba(255,255,255,0.12)" strokeWidth="0.5" strokeDasharray="2 4" />
       <circle cx="250" cy="180" r="260" stroke="rgba(255,109,76,0.06)" strokeWidth="0.5" />
 
-      <path d="M80 340 Q 250 280 420 340" stroke="rgba(44,216,228,0.3)" strokeWidth="2" fill="none" opacity=".5" />
+      <path d="M80 340 Q 250 280 420 340" stroke="rgba(255,255,255,0.25)" strokeWidth="2" fill="none" opacity=".5" />
       <circle cx="80" cy="340" r="3" fill="#FF6D4C" opacity=".6" />
       <circle cx="420" cy="340" r="3" fill="#FF6D4C" opacity=".6" />
     </svg>
@@ -530,11 +530,11 @@ export default function App() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[195px_195px_195px_92px_92px] gap-[10px]">
           {/* Profile Card */}
           <div className="card-glass lg:col-span-2 lg:row-span-2 p-0 flex flex-col justify-end min-h-[320px] lg:min-h-[400px] rounded-[32px] lg:order-1 relative overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,109,76,0.08),rgba(212,20,13,0.03),transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.06),rgba(255,255,255,0.015),transparent_60%)] pointer-events-none" />
             <ProfilePattern />
             <div className="relative z-[3] p-[24px_26px_28px] flex flex-col items-center text-center lg:items-start lg:text-left">
-              <div className="w-[140px] h-[140px] rounded-full p-[3px] bg-[linear-gradient(135deg,#2cd8e4,#FF6D4C,#D4140D)] mb-[20px] shrink-0 shadow-[0_0_0_6px_rgba(44,216,228,0.10),0_8px_28px_rgba(0,0,0,0.50)]">
-                <div className="w-full h-full rounded-full bg-[linear-gradient(145deg,#0d3530,#08201c)] flex items-center justify-center overflow-hidden font-display font-bold text-[20px] text-teal tracking-[0.5px]">
+              <div className="w-[140px] h-[140px] rounded-full p-[3px] bg-[linear-gradient(135deg,#ffffff,#FF6D4C,#D4140D)] mb-[20px] shrink-0 shadow-[0_0_0_6px_rgba(255,255,255,0.08),0_8px_28px_rgba(0,0,0,0.55)]">
+                <div className="w-full h-full rounded-full bg-[linear-gradient(145deg,#1f1f1f,#0f0f0f)] flex items-center justify-center overflow-hidden font-display font-bold text-[20px] text-white tracking-[0.5px]">
                   <picture className="w-full h-full">
                     <source srcSet={profileWebp} type="image/webp" />
                     <img
@@ -564,7 +564,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-[12px] mt-[4px]">
                 <div className="flex items-center gap-[7px] text-[15px] font-medium text-t2 tracking-[0.2px]">
                   <div
-                    className="w-[7px] h-[7px] rounded-full bg-[#22d87a] shrink-0 animate-[heartbeat_2.6s_ease-in-out_infinite]"
+                    className="w-[7px] h-[7px] rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.45)] shrink-0 animate-[heartbeat_2.6s_ease-in-out_infinite]"
                     style={{ willChange: "transform, opacity" }}
                   />
                   Product Designer
@@ -744,7 +744,7 @@ export default function App() {
 
           {/* Virgool Card */}
           <SocialCard
-            href="https://virgool.io/@mxreza"
+            href="https://virgool.ir/@mxreza"
             className="lg:col-span-1 lg:row-span-2 relative overflow-hidden lg:order-9"
             icon={
               <VirgoolIcon className="w-6 h-6 text-[#177bdc] transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] transform group-hover:scale-110" />
